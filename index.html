@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3 Glass Marble · Betting Game</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🎩 STREET SHELL · casino edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,99 +12,657 @@
     }
 
     body {
-      background: linear-gradient(145deg, #0b1622 0%, #1a2a3a 100%);
       min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1a1f2e, #0b0d17);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-      padding: 12px;
       margin: 0;
+      padding: 12px;
     }
 
-    .game-wrapper {
-      max-width: 500px;
+    .game-container {
+      max-width: 700px;
       width: 100%;
-      background: rgba(10, 25, 40, 0.7);
+      background: rgba(10, 15, 25, 0.7);
       backdrop-filter: blur(8px);
-      border-radius: 42px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 48px 48px 32px 32px;
       padding: 24px 16px 32px;
-      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.15);
+      box-shadow: 0 30px 40px rgba(0, 0, 0, 0.8), 0 0 0 2px #3c2e1f inset, 0 0 20px #daa52033;
     }
 
-    h1 {
-      text-align: center;
-      font-weight: 500;
-      letter-spacing: 1px;
-      font-size: 2rem;
-      background: linear-gradient(135deg, #f5e7b2, #ffb347);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 4px 6px black);
-    }
-
-    .balance-panel {
+    /* scoreboard + top bar */
+    .stats-panel {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      background: #0a121f;
-      padding: 14px 18px;
-      border-radius: 200px;
-      border: 1px solid #ffd96655;
+      background: #0f121c;
+      border-radius: 100px;
+      padding: 12px 20px;
       margin-bottom: 28px;
-      box-shadow: inset 0 3px 8px #00000055, 0 5px 12px black;
+      border: 1px solid #ffd966;
+      box-shadow: 0 5px 0 #00000055;
+      color: #f8e3b0;
+      font-weight: bold;
     }
 
-    .balance-label {
-      font-weight: 400;
-      color: #bcd0f7;
-      font-size: 1.1rem;
+    .points-box, .rounds-box {
+      background: #232633;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      box-shadow: inset 0 -3px 0 #00000066, 0 4px 0 #b8860b;
+      color: #ffd966;
+      text-shadow: 0 2px 0 #000;
     }
 
-    .balance-amount {
-      font-weight: 700;
-      font-size: 1.8rem;
-      background: linear-gradient(180deg, #fff3c9, #f8c150);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
+    .bet-area {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .bet-input {
+      background: #2a2e3f;
+      border: 2px solid #bf9e5a;
+      border-radius: 40px;
+      padding: 8px 14px;
+      width: 85px;
+      color: #ffd88f;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .bet-label {
+      font-size: 0.9rem;
+      color: #bd9d64;
     }
 
-    .table {
+    /* difficulty & timer row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0 20px;
+    }
+    .difficulty-select {
+      background: #1e212e;
+      border: 2px solid #ad7e3d;
+      border-radius: 40px;
+      padding: 8px 22px;
+      color: #fad98b;
+      font-weight: bold;
+      font-size: 1rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .timer-display {
+      background: #2b1e10;
+      border-radius: 40px;
+      padding: 8px 28px;
+      font-size: 1.7rem;
+      font-family: monospace;
+      color: #febc5a;
+      border: 2px solid #cf9f4a;
+      box-shadow: 0 0 10px #ffae0055;
+      font-weight: bold;
+    }
+    .action-btn {
+      background: linear-gradient(145deg, #fedb86, #c99f42);
+      border: none;
+      border-radius: 60px;
+      padding: 14px 34px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #1d1709;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 9px 0 #7a571e, 0 6px 18px gold;
+      transition: all 0.07s;
+      cursor: pointer;
+      border: 1px solid #ffd966;
+      flex: 1 0 auto;
+    }
+    .action-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 3px 0 #7a571e, 0 6px 18px #ffbf00;
+    }
+    .action-btn:disabled {
+      opacity: 0.5;
+      transform: translateY(4px);
+      box-shadow: 0 5px 0 #5e431b;
+      pointer-events: none;
+    }
+
+    /* game board (absolute container for glasses) */
+    .board {
       position: relative;
       width: 100%;
-      max-width: 400px;
-      margin: 0 auto 20px;
-      height: 200px;
-      background: #3e2b15;
-      background-image: radial-gradient(circle at 20% 30%, #6b4a2a, #2f1d0c);
-      border-radius: 120px 120px 40px 40px;
-      box-shadow: inset 0 -8px 8px rgba(0,0,0,0.8), inset 0 8px 10px #b87c4c55, 0 18px 25px black;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 15px 20px;
-      border-bottom: 5px solid #95642c;
+      max-width: 560px;
+      height: 220px;
+      margin: 20px auto 30px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 190px 190px 40px 40px;
+      box-shadow: inset 0 -10px 20px #00000099, 0 20px 20px #0000004d;
     }
 
     .glass {
-      width: 70px;
-      height: 100px;
-      background: #2c3e50;
-      background-image: linear-gradient(145deg, #3a4e62, #1a2a3a);
-      border: 2px solid #5d3a1a;
-      border-top: 1px solid #b57c48;
-      border-radius: 0 0 50px 50px;
-      box-shadow: 0 20px 15px -8px black, inset 0 -5px 10px #00000066;
-      position: relative;
-      transition: transform 0.3s cubic-bezier(0.25, 1.2, 0.5, 1), background 0.2s;
+      position: absolute;
+      width: 26%;               /* relative to board width */
+      height: 90%;
+      bottom: 0;
+      background: linear-gradient(145deg, #ebdbc0, #b8a88b);
+      border-radius: 50% 50% 30% 30% / 60% 60% 20% 20%;
+      box-shadow: 0 20px 0 #6b4f30, 0 30px 20px rgba(0,0,0,0.4), inset 0 -10px 15px #ffffff70, inset 0 10px 20px #ffffff90;
+      border: 2px solid #ffecb3;
       transform-origin: bottom center;
+      transition: left 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2), bottom 0.2s ease, transform 0.2s ease, box-shadow 0.2s;
       cursor: pointer;
+      will-change: left, transform;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* 3d feet */
+    .glass::after {
+      content: '';
+      position: absolute;
+      width: 90%;
+      height: 15px;
+      background: #5a4a33;
+      bottom: -12px;
+      border-radius: 50%;
+      box-shadow: 0 8px 5px #00000066;
+      left: 5%;
+    }
+
+    /* ball inside glass */
+    .ball {
+      width: 40%;
+      height: 23%;
+      background: radial-gradient(circle at 30% 30%, #ff3a2f, #9c0b00);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #f9ccaa, 0 8px 10px black, inset -4px -4px 8px #540000;
+      margin-bottom: 18%;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      z-index: 3;
+    }
+
+    /* ball visible only if glass lifted AND has-ball */
+    .glass.lifted.has-ball .ball {
       opacity: 1;
+    }
+
+    /* lift effect */
+    .glass.lifted {
+      transform: translateY(-25px) scale(1.02);
+      box-shadow: 0 20px 0 #5f4529, 0 50px 30px black, inset 0 -10px 15px #fff9;
+    }
+
+    /* hover / selected */
+    .glass:hover:not(.lifted):not(.shuffling) {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 20px 0 #6b4f30, 0 40px 25px black;
+    }
+
+    .glass.selected {
+      filter: brightness(1.3) drop-shadow(0 0 12px #ffdd55);
+    }
+
+    /* sliding shadow (motion blur effect) */
+    .glass.moving {
+      filter: blur(1px) drop-shadow(4px 8px 10px #000000aa);
+    }
+
+    .message-area {
+      background: #1e1b14;
+      border-radius: 60px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: #fedb81;
+      text-shadow: 0 3px 0 #61481e;
+      letter-spacing: 1px;
+      border: 2px solid #ba9a58;
+      margin-top: 24px;
+      min-height: 78px;
+    }
+
+    /* responsive spacing */
+    @media (max-width: 500px) {
+      .stats-panel {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .glass {
+        height: 80%;
+      }
+      .board {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="game-container">
+  <!-- top scoreboard -->
+  <div class="stats-panel">
+    <div class="points-box" id="pointsDisplay">0</div>
+    <div class="rounds-box" id="roundsDisplay">0</div>
+    <div class="bet-area">
+      <span class="bet-label">BET</span>
+      <input type="number" id="betAmount" class="bet-input" min="1" value="10" step="1">
+    </div>
+  </div>
+
+  <!-- game board where cups move -->
+  <div id="board" class="board">
+    <!-- three glasses injected via JS -->
+  </div>
+
+  <!-- timer & difficulty (Easy / Hard, same shuffle speed) -->
+  <div class="controls-row">
+    <select id="difficulty" class="difficulty-select">
+      <option value="easy" selected>🐢 Easy (two balls, half win)</option>
+      <option value="hard">🔥 Hard (one ball, full win)</option>
+    </select>
+    <div class="timer-display" id="timerDisplay">5s</div>
+  </div>
+
+  <!-- main action button (restart removed) -->
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <button class="action-btn" id="startShuffleBtn">🎲 START ROUND</button>
+  </div>
+
+  <!-- message & result -->
+  <div class="message-area" id="messageBox">👇 place your bet & start</div>
+</div>
+
+<script>
+  (function(){
+    // -------------------- AUDIO (simple web audio) --------------------
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    function playSound(type) {
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      let freq = 400, duration = 0.15;
+      if (type === 'shuffle') { freq = 300; duration = 0.08; }
+      else if (type === 'win') { freq = 800; duration = 0.25; }
+      else if (type === 'lose') { freq = 180; duration = 0.3; }
+      else if (type === 'lift') { freq = 600; duration = 0.1; }
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    // -------------------- DOM elements --------------------
+    const boardEl = document.getElementById('board');
+    const pointsDisplay = document.getElementById('pointsDisplay');
+    const roundsDisplay = document.getElementById('roundsDisplay');
+    const messageBox = document.getElementById('messageBox');
+    const startBtn = document.getElementById('startShuffleBtn');
+    const betInput = document.getElementById('betAmount');
+    const difficultySelect = document.getElementById('difficulty');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    // -------------------- GLOBAL STATE --------------------
+    let points = 0;                 // current points, will be set by external source
+    let rounds = 0;                  // total rounds played
+    let glassElements = [];           // array of DOM glasses
+    let gameState = 'idle';           // idle, revealing, shuffling, waiting, result
+    let timerInterval = null;
+    let timerSeconds = 5;
+    let currentBet = 10;
+
+    // ---------- Integration with parent website ----------
+    // Function to read points from website (override this externally)
+    window.getPointsFromWebsite = window.getPointsFromWebsite || function() {
+      // Default fallback: read from localStorage
+      const saved = localStorage.getItem('shellGamePoints');
+      return saved ? parseInt(saved) : 100;
+    };
+
+    // Function to update points on website
+    window.updateWebsitePoints = window.updateWebsitePoints || function(newPoints) {
+      // Default fallback: save to localStorage
+      localStorage.setItem('shellGamePoints', newPoints);
+    };
+
+    // Initialize points from website
+    function syncPointsFromWebsite() {
+      points = Math.max(0, window.getPointsFromWebsite());
+      updatePointsUI();
+    }
+
+    // Save points to website and UI
+    function setPoints(newPoints) {
+      points = Math.max(0, newPoints);
+      updatePointsUI();
+      window.updateWebsitePoints(points);
+    }
+
+    // update UI points
+    function updatePointsUI() {
+      pointsDisplay.textContent = points;
+    }
+    function updateRoundsUI() {
+      roundsDisplay.textContent = rounds;
+    }
+
+    // helper: isEasy based on selected option
+    function isEasyMode() {
+      return difficultySelect.value === 'easy';
+    }
+
+    // constant shuffle speed (same for both difficulties) – fast like hard
+    const SHUFFLE_SPEED = 180; // milliseconds per move
+
+    // ---------- initialize glasses & positions ----------
+    function createGlasses() {
+      boardEl.innerHTML = '';
+      // left percentages: slot0, slot1, slot2
+      const leftPos = ['5%', '37.5%', '70%'];  // approx centered with gaps
+      for (let i = 0; i < 3; i++) {
+        const glass = document.createElement('div');
+        glass.className = 'glass';
+        glass.dataset.index = i;
+        glass.style.left = leftPos[i];
+        glass.style.transition = 'left 0.3s cubic-bezier(0.2,0.9,0.3,1.2), transform 0.2s, box-shadow 0.2s, filter 0.1s';
+        // ball inside
+        const ballDiv = document.createElement('div');
+        ballDiv.className = 'ball';
+        glass.appendChild(ballDiv);
+        boardEl.appendChild(glass);
+      }
+      glassElements = Array.from(document.querySelectorAll('.glass'));
+    }
+
+    // randomly assign ball(s) according to difficulty
+    function placeBalls() {
+      // remove ball from all
+      glassElements.forEach(g => g.classList.remove('has-ball'));
+
+      if (isEasyMode()) {
+        // two balls in two distinct glasses
+        let indices = [0, 1, 2];
+        // shuffle indices and pick first two
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        // first two indices get balls
+        glassElements[indices[0]].classList.add('has-ball');
+        glassElements[indices[1]].classList.add('has-ball');
+      } else {
+        // hard: one ball random
+        const randomIdx = Math.floor(Math.random() * 3);
+        glassElements[randomIdx].classList.add('has-ball');
+      }
+    }
+
+    // lift all glasses (reveal) – used at start
+    function liftAllForReveal() {
+      glassElements.forEach(g => g.classList.add('lifted'));
+      playSound('lift');
+    }
+
+    function closeAllGlasses() {
+      glassElements.forEach(g => g.classList.remove('lifted', 'selected', 'moving'));
+    }
+
+    // ---------- SHUFFLE animation (swap positions with transitions) ----------
+    async function startShuffleAnimation() {
+      if (gameState !== 'revealing' && gameState !== 'idle') return;
+      gameState = 'shuffling';
+      startBtn.disabled = true;
+      closeAllGlasses();    // ensure glasses down
+      playSound('shuffle');
+
+      const moves = 6 + Math.floor(Math.random() * 3); // 6-8 moves
+      for (let step = 0; step < moves; step++) {
+        // pick two distinct indices
+        let i = Math.floor(Math.random() * 3);
+        let j = (i + 1 + Math.floor(Math.random() * 2)) % 3; // not same
+        // get current left values
+        const leftI = glassElements[i].style.left;
+        const leftJ = glassElements[j].style.left;
+
+        // add moving class for motion blur
+        glassElements[i].classList.add('moving');
+        glassElements[j].classList.add('moving');
+
+        // swap left positions with transition
+        glassElements[i].style.left = leftJ;
+        glassElements[j].style.left = leftI;
+
+        // swap references in glassElements array so ball follows correct glass
+        [glassElements[i], glassElements[j]] = [glassElements[j], glassElements[i]];
+
+        // update dataset indices for consistency
+        glassElements[i].dataset.index = i;
+        glassElements[j].dataset.index = j;
+
+        // wait for transition end (approx duration)
+        await new Promise(resolve => setTimeout(resolve, SHUFFLE_SPEED * 0.9));
+
+        // remove moving class
+        glassElements[i].classList.remove('moving');
+        glassElements[j].classList.remove('moving');
+        // tiny pause
+        await new Promise(resolve => setTimeout(resolve, SHUFFLE_SPEED * 0.1));
+      }
+
+      // after shuffle, remove any leftover moving
+      glassElements.forEach(g => g.classList.remove('moving'));
+
+      // now waiting for player guess
+      gameState = 'waiting';
+      startTimer(5);  // 5 seconds to choose
+      messageBox.textContent = '⏳ Click a glass!';
+    }
+
+    // ---------- TIMER ----------
+    function startTimer(seconds) {
+      if (timerInterval) clearInterval(timerInterval);
+      timerSeconds = seconds;
+      timerDisplay.textContent = timerSeconds + 's';
+      timerInterval = setInterval(() => {
+        if (gameState !== 'waiting') {
+          clearInterval(timerInterval);
+          return;
+        }
+        timerSeconds--;
+        timerDisplay.textContent = timerSeconds + 's';
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          // time's up → automatic loss
+          if (gameState === 'waiting') {
+            handleTimeoutLoss();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    // timeout loss
+    function handleTimeoutLoss() {
+      if (gameState !== 'waiting') return;
+      gameState = 'result';
+      stopTimer();
+      // deduct points (full bet)
+      applyBetChange(false);   // false = loss (full deduction)
+      messageBox.textContent = '⏰ TIME OUT! -' + currentBet;
+      // reveal all glasses with ball
+      revealCorrectGlasses();
+      rounds++;
+      updateRoundsUI();
+      startBtn.disabled = false;
+      startBtn.textContent = '🔁 NEXT ROUND';
+    }
+
+    // reveal all glasses that have ball (after loss / wrong guess)
+    function revealCorrectGlasses() {
+      glassElements.forEach(g => {
+        if (g.classList.contains('has-ball')) {
+          g.classList.add('lifted');
+        }
+      });
+    }
+
+    // handle bet change win/loss, considering easy/half rule
+    function applyBetChange(isWin) {
+      let bet = parseInt(betInput.value);
+      if (isNaN(bet) || bet < 1) bet = 1;
+      const maxBet = points;
+      if (bet > maxBet) bet = maxBet;
+      currentBet = bet;
+
+      if (isWin) {
+        let winAmount = bet;
+        if (isEasyMode()) {
+          winAmount = Math.floor(bet / 2);  // half for easy win
+        }
+        setPoints(points + winAmount);
+        messageBox.textContent = `🎉 YOU WIN! +${winAmount}`;
+        playSound('win');
+      } else {
+        setPoints(points - bet);
+        messageBox.textContent = `😵 LOSE -${bet}`;
+        playSound('lose');
+      }
+      if (points < 0) setPoints(0); // extra safety
+    }
+
+    // ---------- click handler for glasses ----------
+    function onGlassClick(e) {
+      const glass = e.currentTarget;
+      if (gameState !== 'waiting') return;
+      if (!glass) return;
+      stopTimer();
+      gameState = 'result';
+      startBtn.disabled = false;
+      startBtn.textContent = '🔁 NEXT ROUND';
+
+      // mark selected glass
+      glass.classList.add('selected', 'lifted');
+
+      // check if it has ball
+      const hasBall = glass.classList.contains('has-ball');
+      applyBetChange(hasBall);   // true if win, false if lose
+
+      rounds++;
+      updateRoundsUI();
+
+      // reveal all correct balls if player lost (so they see where balls were)
+      if (!hasBall) {
+        revealCorrectGlasses();
+      }
+
+      // disable further clicks briefly
+      glassElements.forEach(g => g.style.pointerEvents = 'none');
+      setTimeout(() => {
+        glassElements.forEach(g => g.style.pointerEvents = '');
+      }, 800);
+    }
+
+    // ---------- start new round (reveal + shuffle) ----------
+    async function startNewRound() {
+      stopTimer();
+      if (gameState === 'shuffling' || gameState === 'revealing') return;
+
+      // validate bet <= points
+      let bet = parseInt(betInput.value);
+      if (bet > points) {
+        betInput.value = points;
+        messageBox.textContent = '⚠️ Bet adjusted to max points';
+      }
+      if (points <= 0) {
+        messageBox.textContent = '💔 You’re broke — refresh page';
+        return;
+      }
+
+      // reset board
+      closeAllGlasses();
+      // place balls according to current difficulty
+      placeBalls();
+      // ensure pointers enabled
+      glassElements.forEach(g => g.style.pointerEvents = 'auto');
+
+      gameState = 'revealing';
+      startBtn.disabled = true;
+      startBtn.textContent = '⏳ ...';
+      messageBox.textContent = '👀 Look under cups...';
+
+      // lift glasses to show ball(s)
+      liftAllForReveal();
+      await new Promise(resolve => setTimeout(resolve, 1800));
+
+      // close glasses
+      closeAllGlasses();
+      messageBox.textContent = '🔄 Shuffling...';
+      await new Promise(resolve => setTimeout(resolve, 200));
+
+      // start shuffle animation
+      await startShuffleAnimation();  // after shuffle -> waiting
+    }
+
+    // ---------- restart logic removed ----------
+
+    // ---------- attach events & init ----------
+    function initGame() {
+      createGlasses();
+      syncPointsFromWebsite();   // get initial points from website (or localStorage)
+      rounds = 0;
+      updateRoundsUI();
+      placeBalls();   // initial hidden balls based on default easy (selected)
+      // click listeners
+      glassElements.forEach(g => g.addEventListener('click', onGlassClick));
+
+      // start button
+      startBtn.addEventListener('click', () => {
+        if (gameState === 'idle' || gameState === 'result' || gameState === 'waiting') {
+          startNewRound();
+        }
+      });
+
+      // difficulty change: update ball placement immediately for next reveal
+      difficultySelect.addEventListener('change', () => {
+        if (gameState === 'idle' || gameState === 'result') {
+          placeBalls();  // so idle show correct ball layout
+        }
+      });
+
+      // initial message
+      messageBox.textContent = points > 0 ? '👇 place your bet & start' : '💰 No points – contact support';
+    }
+
+    window.addEventListener('load', initGame);
+  })();
+</script>
+</body>
+</html>      opacity: 1;
       overflow: hidden; /* মার্বেল যেন গ্লাসের বাইরে না দেখা যায় */
     }
 
